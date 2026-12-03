@@ -1,5 +1,8 @@
+# 배포할 때마다 gen.py 가 구글시트에서 최신 행사를 가져와 HTML을 새로 굽고,
+# 이어서 indexnow.py 가 새로 생긴 페이지를 네이버·빙에 통보합니다.
+# (2026-12-03 추가 — 그전까지는 색인 통보가 빠져 있었습니다)
 [build]
-  command = "python3 _build/gen.py"
+  command = "python3 _build/gen.py && python3 _build/indexnow.py"
   publish = "site"
 
 [build.environment]
