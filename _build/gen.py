@@ -216,7 +216,10 @@ def header(active_region="", active_city=""):
         links += "".join('<a class="%s" href="/%s/%s/">%s</a>' %
                          ("on" if c==active_city else "", active_region, c, c) for c in cs)
         _cur = active_city or "전체"
-        sub = ('<details class="citypick"><summary>%s <i>지역 변경</i></summary>'
+        # 2026-12-03 — 기본으로 펼쳐 둔다.
+        # 접혀 있으면 '지역 변경'을 눌러야 시/군이 보여서, 모바일 방문자가
+        # 자기 동네가 있는지도 모른 채 이탈한다. open 속성을 붙여 처음부터 노출.
+        sub = ('<details class="citypick" open><summary>%s <i>지역 변경</i></summary>'
                '<nav class="subnav">%s</nav></details>') % (esc(_cur), links)
     return f"""{MOBILE_CSS}<header>
  <div class="bar"><div class="wrap">
