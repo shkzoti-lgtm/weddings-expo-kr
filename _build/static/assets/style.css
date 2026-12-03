@@ -241,3 +241,36 @@ footer a:hover{color:var(--pink-d)}
   .hero h1{font-size:25px}
   .regionnav a{padding:7px 13px}
 }
+
+/* ===== 2026-12-03 긴급 수정 =====
+   .card .cta 가 background:var(--navy) 를 쓰는데 코랄 테마에서 --navy 를
+   흰색으로 바꿔놔서, 흰 배경 + 흰 글씨가 되어 버튼이 안 보였다.
+   (당근 광고 70클릭 0유입의 직접 원인)
+   선택자 우선순위를 .card .cta 보다 높여 확실히 덮는다. */
+.card a.cta,
+.cards a.cta,
+#event-cards a.cta{
+  background:linear-gradient(135deg,#ff8a6b,#ff5a7a) !important;
+  color:#fff !important;
+  border:0;
+  border-radius:999px;
+  font-weight:800;
+  font-size:15px;
+  padding:13px 16px;
+  letter-spacing:-.2px;
+  box-shadow:0 4px 14px rgba(255,107,90,.30);
+}
+.card a.cta:hover,.cards a.cta:hover,#event-cards a.cta:hover{
+  filter:brightness(1.05);
+  box-shadow:0 6px 18px rgba(255,107,90,.40);
+}
+
+/* 모바일 — 포스터를 줄여 한 화면에 카드가 더 들어오게 */
+@media(max-width:768px){
+  .card .poster{aspect-ratio:16/9;object-fit:cover}
+  .card .body{padding:13px 13px 15px}
+  .card a.cta{padding:14px 16px;font-size:15.5px}
+  .hero{padding:18px 0 14px}
+  .hero h1{font-size:22px;margin-bottom:4px}
+  .hero .lead{font-size:13.5px}
+}
